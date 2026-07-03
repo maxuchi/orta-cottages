@@ -13,7 +13,7 @@
 
     <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
 
-      @for (cottage of cottages; track cottage.title) {
+      @for (cottage of cottages; track cottage.id) {
 
       <article
   class="group overflow-hidden rounded-3xl bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
@@ -33,27 +33,27 @@
 
   <span>📍 Adjara</span>
 
-  <span>👥 2–4 Guests</span>
+  <span>👥 {{ cottage.guests }} Guests</span>
 
 </div>
 
           <p class="mb-6 text-gray-600">
             {{ cottage.description }}
           </p>
-<div class="mb-6 flex items-center gap-2 text-emerald-700">
+@if (cottage.hasJacuzzi) {
+  <div class="mb-6 flex items-center gap-2 text-emerald-700">
+    <span>♨️</span>
 
-  <span>♨️</span>
-
-  <span class="font-medium">
-    Private Jacuzzi
-  </span>
-
-</div>
-         <button
-  class="rounded-xl bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800"
->
+    <span class="font-medium">
+      Private Jacuzzi
+    </span>
+  </div>
+}
+         <a
+  [routerLink]="['/cottages', cottage.id]"
+  class="inline-block rounded-xl bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800">
   View Details →
-</button>
+</a>
         </div>
 
       </article>

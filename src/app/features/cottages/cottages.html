@@ -1,1 +1,66 @@
-<p>cottages works!</p>
+<section class="bg-stone-50 py-24">
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="mb-16 text-center">
+      <p class="uppercase tracking-[0.3em] text-emerald-600">
+        OUR COTTAGES
+      </p>
+
+      <h1 class="mt-4 text-5xl font-bold text-gray-900">
+        Choose Your Perfect Stay
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
+        Discover our cozy cottages surrounded by nature.
+        Every cottage offers comfort, privacy and a relaxing atmosphere.
+      </p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+      @for (cottage of cottages; track cottage.id) {
+
+      <article
+        class="overflow-hidden rounded-3xl bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+
+        <img
+          [src]="cottage.image"
+          [alt]="cottage.title"
+          class="h-72 w-full object-cover">
+
+        <div class="p-8">
+
+          <h2 class="text-2xl font-bold">
+            {{ cottage.title }}
+          </h2>
+
+          <p class="mt-3 text-gray-600">
+            {{ cottage.description }}
+          </p>
+
+          <div class="mt-6 flex items-center justify-between">
+
+            <span class="text-emerald-700 font-semibold">
+              👥 {{ cottage.guests }} Guests
+            </span>
+
+            <a
+  routerLink="/contact"
+  class="rounded-xl bg-emerald-700 px-5 py-2 text-white transition hover:bg-emerald-800">
+
+  Check Availability
+
+</a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+  </div>
+</section>

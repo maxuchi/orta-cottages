@@ -1,1 +1,56 @@
-<p>gallery works!</p>
+<section class="bg-stone-50 py-24">
+
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="mb-16 text-center">
+
+      <p class="uppercase tracking-[0.3em] text-emerald-600">
+        GALLERY
+      </p>
+
+      <h1 class="mt-4 text-5xl font-bold text-gray-900">
+        Explore ORTA Cottages
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
+        Discover every corner of ORTA Cottages — cozy interiors,
+        private jacuzzi, peaceful forest and breathtaking mountain views.
+      </p>
+
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+      @for (image of images; track image) {
+<div class="group relative overflow-hidden rounded-3xl shadow-lg">
+
+  <img
+    [src]="image"
+    alt="ORTA Cottages"
+    class="h-80 w-full object-cover transition duration-500 ease-out group-hover:scale-110">
+
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition duration-300 group-hover:opacity-100">
+
+    <div class="absolute bottom-6 left-6">
+
+      <h3 class="text-xl font-semibold text-white">
+        ORTA Cottages
+      </h3>
+
+      <p class="mt-2 text-gray-200">
+        Nature • Jacuzzi • Relax
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+      }
+
+    </div>
+
+  </div>
+
+</section>

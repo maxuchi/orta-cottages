@@ -1,45 +1,38 @@
 <section
-class="relative flex h-[100svh] min-h-[700px] items-center bg-cover bg-center"
+  class="relative flex h-[100svh] min-h-[700px] items-center bg-cover bg-center"
   style="background-image: url('/images/hero.jpg');"
 >
+  <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/15"></div>
 
-  <!-- Overlay -->
-  <div
-  class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20">
-</div>
-
-  <!-- Content -->
   <div class="relative mx-auto max-w-7xl px-6">
     <div class="max-w-xl">
 
-     <p class="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-emerald-300">
-  Welcome to ORTA
-</p>
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-emerald-300">
+        Welcome to ORTA
+      </p>
 
-<h1 class="mb-6 text-5xl font-bold leading-tight text-white md:text-7xl">
-  Escape to Nature.
-  <br />
-  Stay in Comfort.
-</h1>
+      <h1 class="mb-6 text-5xl font-bold leading-tight text-white md:text-7xl">
+        Escape to Nature.
+        <br />
+        Stay in Comfort.
+      </h1>
 
-<p class="mb-10 max-w-xl text-lg leading-8 text-gray-200">
-  Modern A-frame cottages surrounded by forest, private terraces,
-  jacuzzi, and unforgettable mountain views.
-</p>
+      <p class="mb-10 max-w-xl text-lg leading-8 text-gray-200">
+        Modern A-frame cottages surrounded by forest, private terraces,
+        jacuzzi, and unforgettable mountain views.
+      </p>
 
       <div class="flex flex-wrap gap-4">
 
         <a
           routerLink="/cottages"
-          class="rounded-xl bg-emerald-600 px-8 py-4 text-lg font-semibold text-white transition hover:bg-emerald-700"
-        >
+          class="rounded-xl bg-emerald-600 px-8 py-4 text-lg font-semibold text-white transition hover:bg-emerald-700">
           View Cottages
         </a>
 
         <a
           routerLink="/contact"
-          class="rounded-xl border border-white px-8 py-4 text-lg font-semibold text-white transition hover:bg-white hover:text-black"
-        >
+          class="rounded-xl border border-white px-8 py-4 text-lg font-semibold text-white transition hover:bg-white hover:text-black">
           Contact Us
         </a>
 
@@ -48,4 +41,173 @@ class="relative flex h-[100svh] min-h-[700px] items-center bg-cover bg-center"
     </div>
   </div>
 </section>
+
 <app-featured-cottages />
+
+<section class="bg-stone-50 py-24">
+
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="mb-16 text-center">
+
+      <p class="uppercase tracking-[0.3em] text-emerald-600">
+        WHY CHOOSE ORTA
+      </p>
+
+      <h2 class="mt-4 text-5xl font-bold text-gray-900">
+        Everything You Need for a Perfect Stay
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
+        Enjoy comfort, privacy and nature with carefully selected amenities
+        designed to make your stay relaxing and memorable.
+      </p>
+
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+      @for (amenity of amenities; track amenity.title) {
+
+        <div class="rounded-2xl bg-white p-8 text-center shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+
+          <lucide-icon
+            [img]="amenity.icon"
+            class="mx-auto mb-5 h-10 w-10 text-emerald-600">
+          </lucide-icon>
+
+          <h3 class="text-lg font-semibold text-gray-900">
+            {{ amenity.title }}
+          </h3>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="bg-white py-24">
+
+  <div class="mx-auto max-w-7xl px-6">
+
+    <div class="mb-16 text-center">
+
+      <p class="uppercase tracking-[0.3em] text-emerald-600">
+        GALLERY
+      </p>
+
+      <h2 class="mt-4 text-5xl font-bold text-gray-900">
+        Explore ORTA Cottages
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-600">
+        Discover the peaceful atmosphere, modern cottages and beautiful nature surrounding ORTA.
+      </p>
+
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      <div class="group overflow-hidden rounded-3xl shadow-lg">
+
+       <img
+  [src]="galleryImages[0]"
+  alt="ORTA Cottages"
+  class="h-[520px] w-full object-cover transition duration-500 ease-out group-hover:scale-110">
+
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+
+        @for (image of galleryImages.slice(1, 5); track image) {
+
+          <div class="group overflow-hidden rounded-3xl shadow-lg">
+
+            <img
+  [src]="image"
+  alt="ORTA Cottages"
+  class="h-[250px] w-full object-cover transition duration-500 ease-out group-hover:scale-110">
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <div class="mt-12 text-center">
+
+      <a
+        routerLink="/gallery"
+        class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-8 py-4 font-semibold text-white transition duration-300 hover:bg-emerald-700 hover:shadow-lg">
+
+        View Full Gallery →
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+<section class="bg-stone-50 py-24">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
+
+    <div>
+
+      <p class="uppercase tracking-[0.3em] text-emerald-600">
+        LOCATION
+      </p>
+
+      <h2 class="mt-4 text-5xl font-bold text-gray-900">
+        Surrounded by Nature
+      </h2>
+
+      <p class="mt-6 text-lg leading-8 text-gray-600">
+        ORTA Cottages is located in one of Adjara's most peaceful natural
+        areas. Enjoy mountain views, fresh air and complete relaxation just
+        minutes away from beautiful attractions.
+      </p>
+
+      <div class="mt-8 space-y-4">
+
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <span class="text-lg">{{ location.address }}</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🚗</span>
+          <span class="text-lg">Easy access by car</span>
+        </div>
+
+      </div>
+
+      <a
+        [href]="location.mapUrl"
+        target="_blank"
+        class="mt-10 inline-flex rounded-xl bg-emerald-600 px-8 py-4 font-semibold text-white transition hover:bg-emerald-700">
+
+        Open Google Maps
+
+      </a>
+
+    </div>
+
+    <div class="overflow-hidden rounded-3xl shadow-xl">
+
+      <iframe
+        src="https://www.google.com/maps?q=Adjara&output=embed"
+        class="h-[500px] w-full border-0"
+        loading="lazy">
+      </iframe>
+
+    </div>
+
+  </div>
+
+</section>

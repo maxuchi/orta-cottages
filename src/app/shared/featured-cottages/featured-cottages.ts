@@ -1,33 +1,19 @@
 import { Component } from '@angular/core';
+import { Cottage } from '../../models/cottage.model';
+import { CottagesService } from '../../services/cottages';
 
-interface Cottage {
-  title: string;
-  description: string;
-  image: string;
-}
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-featured-cottages',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './featured-cottages.html',
   styleUrl: './featured-cottages.css',
 })
-export class FeaturedCottages {
-  cottages: Cottage[] = [
-    {
-      title: 'Blue Cottage',
-      description: 'Modern cottage with private terrace.',
-      image: '/images/cottage1.jpg',
-    },
-    {
-      title: 'Red Cottage',
-      description: 'Relax with jacuzzi and mountain views.',
-      image: '/images/cottage2.jpg',
-    },
-    {
-      title: 'Forest Cottage',
-      description: 'Peaceful stay surrounded by nature.',
-      image: '/images/cottage3.jpg',
-    },
-  ];
+export class FeaturedCottagesComponent {
+  cottages: Cottage[] = [];
+
+  constructor(private cottagesService: CottagesService) {
+    this.cottages = this.cottagesService.getCottages();
+  }
 }
